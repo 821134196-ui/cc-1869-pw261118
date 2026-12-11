@@ -1,0 +1,14 @@
+# Yosys synthesis + latch check for async_fifo
+# Run from the syn/ directory:  yosys -s synth_yosys.ys
+read_verilog ../rtl/async_fifo.v
+hierarchy -top async_fifo
+proc
+opt
+check
+stat
+# fail if any latch was inferred
+select -assert-count 0 t:$dlatch t:$adlatch
+# generic technology mapping as a synthesizability smoke test
+techmap
+opt
+stat
